@@ -81,3 +81,44 @@ chancie-cluster-worker          Ready    <none>          3m2s    v1.31.2
 chancie-cluster-worker2         Ready    <none>          3m2s    v1.31.2
 
 
+4. create a name space
+
+vim namespace.yml
+kind: Namespace
+
+ubuntu@ip-172-31-27-1:~/kubernates_practice$ kubectl apply -f namespace.yml
+namespace/nginx-ns created
+ubuntu@ip-172-31-27-1:~/kubernates_practice$ kubectl get namespace
+NAME                 STATUS   AGE
+default              Active   21h
+kube-node-lease      Active   21h
+kube-public          Active   21h
+kube-system          Active   21h
+local-path-storage   Active   21h
+nginx-ns             Active   4m38s
+ubuntu@ip-172-31-27-1:~/kubernates_practice$ cat namespace.yml 
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nginx-ns
+ubuntu@ip-172-31-27-1:~/kubernates_practice$ 
+
+5. Create Pod
+
+ubuntu@ip-172-31-27-1:~/kubernates_practice$ kubectl get pods -n nginx-ns
+NAME    READY   STATUS    RESTARTS   AGE
+nginx   1/1     Running   0          2m14s
+ubuntu@ip-172-31-27-1:~/kubernates_practice$ cat pod.yml 
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  namespace: nginx-ns
+spec:
+  containers:
+  - name: nginx
+    image: nginx:latest
+    ports:
+    - containerPort: 80
+
+ubuntu@ip-172-31-27-1:~/kubernates_practice$ 
